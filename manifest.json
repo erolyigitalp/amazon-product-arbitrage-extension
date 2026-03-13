@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Amazon Dropshipping Tool",
+  "version": "1.0",
+  "description": "Compares products between Amazon USA and Mexico.",
+  "permissions": ["tabs", "storage", "activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://www.amazon.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["popup.html", "popup.js", "content.js"],
+      "matches": ["*://www.amazon.com/*"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+},
+"host_permissions": [
+    "https://www.amazon.com.mx/*",
+    "https://www.amazon.com/*",
+    "https://www.google.com/finance/*"
+]
+}
